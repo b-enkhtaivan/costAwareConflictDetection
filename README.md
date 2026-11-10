@@ -1,6 +1,6 @@
 # Cost-Aware Contradiction Detection for RAG Candidate Pairs
 
-Code and data-preparation recipes for the paper "Cost-Aware Contradiction Detection for RAG Candidate Pairs" at IEEE Big Data 2026.
+Code and data-preparation recipes for the paper "Cost-Aware Contradiction Detection for RAG Candidate Pairs" presented at IEEE Big Data 2026.
 
 **Code-only distribution.** No raw/processed datasets, synthetic passages,
 per-example features, labels, predictions, split assignments, trained models,
