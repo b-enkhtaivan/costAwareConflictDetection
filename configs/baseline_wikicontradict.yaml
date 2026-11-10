@@ -1,0 +1,21 @@
+# WikiContradict baseline: Top-k retrieval -> openai4.1-mini judge
+# Top-k is over the pooled records, including cross-question candidates.
+# Only the annotated within-question A/B pairs are gold positives. The final
+# evaluation excludes BOTH candidate endpoint groups from training.
+name: baseline_wikicontradict
+seed: 0
+output_dir: runs
+
+dataset:
+  name: wiki_contradict
+  path: data/wiki_contradict.jsonl
+
+candidate_gen:
+  method: topk
+  k: 5
+  embedding_model: intfloat/multilingual-e5-large
+
+llm_judge:
+  model: openai4.1-mini
+  temperature: 0.0
+  max_tokens: 8

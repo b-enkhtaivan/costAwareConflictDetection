@@ -1,0 +1,25 @@
+# M3 with multilingual NLI: Top-k -> bidirectional mDeBERTa-v3-xnli -> openai4.1-mini
+# Ablation: swap the JA-specific bert-jsnli for a multilingual NLI model.
+name: proposed_m3_mdeberta
+seed: 0
+output_dir: runs
+
+dataset:
+  name: jqara
+  path: data/jqara_500.jsonl
+
+candidate_gen:
+  method: topk
+  k: 5
+  embedding_model: intfloat/multilingual-e5-large
+
+nli_filter:
+  model_name: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+  direction: bi
+  aggregation: max
+  threshold: 0.7
+
+llm_judge:
+  model: openai4.1-mini
+  temperature: 0.0
+  max_tokens: 8

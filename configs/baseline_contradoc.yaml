@@ -1,0 +1,19 @@
+# ContraDoc baseline: Top-k retrieval -> openai4.1-mini judge
+# 1340 records (449 positive doc-evidence pairs + 442 negative docs).
+name: baseline_contradoc
+seed: 0
+output_dir: runs
+
+dataset:
+  name: contradoc
+  path: data/contradoc.jsonl
+
+candidate_gen:
+  method: topk
+  k: 5
+  embedding_model: intfloat/multilingual-e5-large
+
+llm_judge:
+  model: openai4.1-mini
+  temperature: 0.0
+  max_tokens: 8

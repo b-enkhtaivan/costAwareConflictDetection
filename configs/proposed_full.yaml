@@ -1,0 +1,36 @@
+# Full proposed pipeline: cascade + bi-NLI + learned filter (M5)
+# The learned_filter section is consumed by a dedicated training script;
+# at inference time the trained LightGBM model replaces the single NLI threshold.
+# Historical prototype only: runner rejects this unimplemented learned_filter
+# stage. Use recompute_endpoint_disjoint_m5 / recompute_nested_m5 instead.
+name: proposed_full
+seed: 0
+output_dir: runs
+
+dataset:
+  name: jqara
+  path: data/jqara_500.jsonl
+
+candidate_gen:
+  method: topk
+  k: 5
+  embedding_model: intfloat/multilingual-e5-large
+
+nli_filter:
+  model_name: Formzu/bert-base-japanese-jsnli
+  direction: bi
+  aggregation: max
+  threshold: 0.3  # loose pre-filter; learned filter does the real selection
+
+learned_filter:
+  model_path: runs/learned_filter/lgbm.txt
+  threshold: 0.5
+
+llm_judge:
+  cascade:
+    - model: openai5-mini
+      temperature: 0.0
+      max_tokens: 512
+    - model: gpt-4o
+      temperature: 0.0
+      max_tokens: 8

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the associated paper and the original datasets; see README.md."
+type: software
+title: "Cost-Aware Contradiction Detection for RAG Candidate Pairs: Code and Data Preparation"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/b-enkhtaivan/costAwareConflictDetection"
+authors:
+  - given-names: "Batnyam"
+    family-names: "Enkhtaivan"
+    affiliation: "NEC Corporation"
+abstract: "Code and user-side data acquisition/preparation recipes for the IEEE Big Data 2026 paper. No datasets or per-example artifacts are distributed."

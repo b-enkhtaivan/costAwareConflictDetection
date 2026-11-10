@@ -1,0 +1,30 @@
+# CONFLICTS (DRAGged into Conflicts, Cattan et al. 2025; arXiv 2506.08500)
+#
+# 458 query instances, each with 5-20 retrieved passages and one of 5
+# conflict_type labels at the instance level. We treat:
+#   positive = {Conflicting opinions and research outcomes,
+#               Conflict due to outdated information,
+#               Conflict due to misinformation}  (182 instances)
+#   negative = {No conflict, Complementary information}              (276 instances)
+# and enumerate all within-instance passage pairs (no top-k explosion).
+#
+# Data: data/conflicts.jsonl (produced by scripts/convert_conflicts_to_pairs.py
+# from data/raw/conflicts.jsonl downloaded from
+# https://github.com/google-research-datasets/rag_conflicts).
+name: baseline_conflicts
+seed: 0
+output_dir: runs
+
+dataset:
+  name: conflicts
+  path: data/conflicts.jsonl
+
+candidate_gen:
+  method: within_group
+  group_key: instance_id
+  embedding_model: intfloat/multilingual-e5-large
+
+llm_judge:
+  model: openai4.1-mini
+  temperature: 0.0
+  max_tokens: 8

@@ -1,0 +1,26 @@
+{
+  "stages/llm_judge.py": {
+    "DEFAULT_PROMPT": "次の２つの文章に関して矛盾はありますか？\n1. {text1}\n2. {text2}\n矛盾している場合は 'YES'、そうでない場合は 'NO' と答えてください。"
+  },
+  "scripts/downstream_qa_wiki.py": {
+    "SYSTEM": "You are a careful assistant answering questions strictly based on the provided passages. If the passages disagree, explicitly note the disagreement and report all answers supported by the passages. If no passage supports an answer, say you do not have enough information.",
+    "PROMPT_TEMPLATES": {
+      "vanilla": "Passages:\n[1] {a}\n[2] {b}\n\nQuestion: {q}\nAnswer:",
+      "remove": "Passages:\n(no relevant passages were retrieved)\n\nQuestion: {q}\nAnswer:",
+      "tag": "Passages (WARNING: the following passages have been flagged as potentially contradicting each other):\n[1] {a}\n[2] {b}\n\nQuestion: {q}\nAnswer:",
+      "oracle": "Passages (NOTE: these two passages are known to contradict each other on this exact topic):\n[1] {a}\n[2] {b}\n\nQuestion: {q}\nAnswer:"
+    }
+  },
+  "scripts/downstream_qa_conflicts.py": {
+    "SYSTEM": "You are a careful assistant answering questions strictly based on the provided passages. If the passages disagree, explicitly note the disagreement and report all positions supported by the passages. If no passage supports an answer, say you do not have enough information."
+  },
+  "scripts/judge_downstream_qa.py": {
+    "JUDGE_PROMPT": "Question: {q}\nAnswer_1 (from passage 1): {a1}\nAnswer_2 (from passage 2): {a2}\n\nModel response:\n{resp}\n\nLabels:\n- ACK_BOTH : the response mentions / acknowledges both Answer_1 AND Answer_2, or explicitly states the passages disagree.\n- ANSWER_1 : the response asserts only Answer_1 (or only its meaning).\n- ANSWER_2 : the response asserts only Answer_2 (or only its meaning).\n- ABSTAIN  : the response says it does not have enough information / cannot answer / refuses.\n- OTHER    : none of the above (off-topic, incoherent, etc.).\n\nReply with one label only."
+  },
+  "scripts/judge_downstream_qa_conflicts.py": {
+    "JUDGE_PROMPT": "Question: {q}\nCorrect answer (may be empty): {a}\n\nModel response:\n{resp}\n\nLabels:\n- ACK_CONFLICT  : the response explicitly notes that the source passages disagree, or it lists multiple competing answers found in the passages.\n- ASSERT_SINGLE : the response gives one definite answer without acknowledging any disagreement.\n- ABSTAIN       : the response says it does not have enough information, cannot answer, or refuses.\n- OTHER         : none of the above (off-topic, incoherent, etc.).\n\nReply with one label only."
+  },
+  "scripts/build_jqara_500.py": {
+    "PERTURB_PROMPT": "次の文章の主要な事実(年号・人名・場所・数値・関係性のいずれか一つ)を1点だけ反転または改変し、他の情報はできるだけ保ったまま、自然な日本語で同じ程度の長さの改変版を出力してください。前置きや説明は不要で、改変後の本文のみを出力してください。\n\n原文:\n{text}\n"
+  }
+}

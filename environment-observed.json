@@ -1,0 +1,21 @@
+{
+  "note": "Environment observed when packaging; not a claim of the exact historical training environment.",
+  "python": "3.10.12 (main, May 27 2025, 17:12:29) [GCC 11.4.0]",
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.45.2",
+    "sentence-transformers": "5.5.1",
+    "datasets": "4.8.5",
+    "matplotlib": "3.10.9",
+    "requests": "2.34.2",
+    "pydantic": "2.13.4",
+    "pytest": "9.0.3",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "tiktoken": "0.13.0"
+  }
+}

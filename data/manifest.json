@@ -1,0 +1,37 @@
+{
+  "wiki_contradict": {
+    "path": "data/wiki_contradict.jsonl",
+    "sha256": "1ad65678f0881001d38674c0199cff0b2beabdc00bfdd7723cde0fd74612e100",
+    "jsonl_rows": 260,
+    "source": "https://papers.nips.cc/paper_files/paper/2024/hash/c63819755591ea972f8570beffca6b1b-Abstract-Datasets_and_Benchmarks_Track.html",
+    "license": "MIT (dataset supplement sections G/H); underlying Wikipedia rights retained"
+  },
+  "contradoc": {
+    "path": "data/contradoc.jsonl",
+    "sha256": "58c0ebbfac60f44c08b332a4d6a7b7716da080ef4a4c4ec137f165513555c052",
+    "jsonl_rows": 1340,
+    "source": "https://github.com/ddhruvkr/CONTRADOC",
+    "license": "Apache-2.0"
+  },
+  "vitaminc": {
+    "path": "data/vitaminc.jsonl",
+    "sha256": "809b4f7ea9bcbdc1a24ca5e1aa228a77ee3d4e28949a3f0567893b5a4caabd24",
+    "jsonl_rows": 55197,
+    "source": "https://huggingface.co/datasets/tals/vitaminc",
+    "license": "CC-BY-SA-3.0"
+  },
+  "conflicts": {
+    "path": "data/conflicts.jsonl",
+    "sha256": "2737a5f24756e2ad49942082b3a7b14c8fd30d95eec23e3d15b60963784e5be5",
+    "jsonl_rows": 4213,
+    "source": "https://github.com/google-research-datasets/rag_conflicts",
+    "license": "Apache-2.0"
+  },
+  "jqara_500": {
+    "path": "data/jqara_500.jsonl",
+    "sha256": "acf60fcbe0268a00451e2ff3b6494e3e63b6b78f512df52e9bf6f6deb54a18f5",
+    "jsonl_rows": 495,
+    "source": "https://huggingface.co/datasets/hotchpotch/JQaRA",
+    "license": "CC-BY-SA-4.0 (title/text); modified synthetic passages explicitly identified"
+  }
+}

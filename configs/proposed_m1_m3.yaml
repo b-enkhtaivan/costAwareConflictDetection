@@ -1,0 +1,28 @@
+# M1 + M3: cascade + bidirectional NLI
+name: proposed_m1_m3
+seed: 0
+output_dir: runs
+
+dataset:
+  name: jqara
+  path: data/jqara_500.jsonl
+
+candidate_gen:
+  method: topk
+  k: 5
+  embedding_model: intfloat/multilingual-e5-large
+
+nli_filter:
+  model_name: Formzu/bert-base-japanese-jsnli
+  direction: bi
+  aggregation: max
+  threshold: 0.7
+
+llm_judge:
+  cascade:
+    - model: openai5-mini
+      temperature: 0.0
+      max_tokens: 512
+    - model: gpt-4o
+      temperature: 0.0
+      max_tokens: 8

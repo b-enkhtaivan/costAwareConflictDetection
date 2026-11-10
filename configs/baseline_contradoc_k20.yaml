@@ -1,0 +1,18 @@
+# ContraDoc baseline (k=20 candidate retrieval) for M5 recall-ceiling ablation.
+name: baseline_contradoc_k20
+seed: 0
+output_dir: runs
+
+dataset:
+  name: contradoc
+  path: data/contradoc.jsonl
+
+candidate_gen:
+  method: topk
+  k: 20
+  embedding_model: intfloat/multilingual-e5-large
+
+llm_judge:
+  model: openai4.1-mini
+  temperature: 0.0
+  max_tokens: 8

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bigdata2026-contradiction-detection"
+version = "0.1.0"
+description = "Code and data preparation recipes for Cost-Aware Contradiction Detection for RAG Candidate Pairs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Batnyam Enkhtaivan"}]
+license = {file = "LICENSE"}
+dependencies = [
+  "numpy>=1.26", "scikit-learn>=1.4", "lightgbm>=4.3",
+  "PyYAML>=6", "pydantic>=2.6", "tqdm>=4.66", "requests>=2.31",
+  "tiktoken>=0.7", "pandas>=2", "scipy>=1.11", "matplotlib>=3.8",
+  "torch>=2.1", "transformers>=4.40", "sentence-transformers>=2.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+download = ["datasets>=2.19"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
